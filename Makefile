@@ -1,0 +1,16 @@
+WANGC  ?= wangc
+PREFIX ?= $(HOME)/.local/bin
+
+.PHONY: all build install clean
+
+all: build
+
+build:
+	$(WANGC) build --strip src/wuniq.wg -o wuniq
+
+install: build
+	mkdir -p $(PREFIX)
+	cp wuniq $(PREFIX)/wuniq
+
+clean:
+	rm -f wuniq
